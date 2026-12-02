@@ -1,0 +1,61 @@
+PONumber,Supplier,Department,Approver,AmountNet,Status
+PO-2026-0001,Reinigung Plus,Office,sarah.wolf@donaumarkt.example,6714.81,Open
+PO-2026-0002,Elektro Maier,Production,anna.gruber@donaumarkt.example,7587.08,Open
+PO-2026-0003,Holz & Co GmbH,Production,anna.gruber@donaumarkt.example,8122.97,Open
+PO-2026-0004,Elektro Maier,Office,sarah.wolf@donaumarkt.example,4301.26,Open
+PO-2026-0005,IT Service Huber,Logistics,david.moser@donaumarkt.example,4962.28,Open
+PO-2026-0006,Elektro Maier,IT,lukas.huber@donaumarkt.example,266.06,Open
+PO-2026-0007,Verpackung Wien,Logistics,david.moser@donaumarkt.example,2623.42,Open
+PO-2026-0008,Holz & Co GmbH,IT,lukas.huber@donaumarkt.example,6893.04,Open
+PO-2026-0009,Verpackung Wien,IT,lukas.huber@donaumarkt.example,5618.65,Open
+PO-2026-0010,Holz & Co GmbH,IT,lukas.huber@donaumarkt.example,1320.33,Open
+PO-2026-0011,Elektro Maier,IT,lukas.huber@donaumarkt.example,6996.3,Open
+PO-2026-0012,Elektro Maier,IT,lukas.huber@donaumarkt.example,2710.35,Open
+PO-2026-0013,Reinigung Plus,IT,lukas.huber@donaumarkt.example,1757.77,Open
+PO-2026-0014,Verpackung Wien,IT,lukas.huber@donaumarkt.example,8704.09,Open
+PO-2026-0015,Verpackung Wien,Office,sarah.wolf@donaumarkt.example,340.9,Open
+PO-2026-0016,Büro Direkt,IT,lukas.huber@donaumarkt.example,8431.77,Open
+PO-2026-0017,IT Service Huber,Production,anna.gruber@donaumarkt.example,3086.91,Open
+PO-2026-0018,Reinigung Plus,Production,anna.gruber@donaumarkt.example,5424.41,Open
+PO-2026-0019,Büro Direkt,Office,sarah.wolf@donaumarkt.example,734.3,Open
+PO-2026-0020,Büro Direkt,Office,sarah.wolf@donaumarkt.example,4404.59,Open
+PO-2026-0021,Reinigung Plus,IT,lukas.huber@donaumarkt.example,4408.78,Open
+PO-2026-0022,Holz & Co GmbH,IT,lukas.huber@donaumarkt.example,654.46,Open
+PO-2026-0023,Holz & Co GmbH,Office,sarah.wolf@donaumarkt.example,7627.2,Open
+PO-2026-0024,IT Service Huber,Logistics,david.moser@donaumarkt.example,3390.73,Open
+PO-2026-0025,Reinigung Plus,Production,anna.gruber@donaumarkt.example,4157.48,Open
+PO-2026-0026,Elektro Maier,IT,lukas.huber@donaumarkt.example,5669.86,Open
+PO-2026-0027,Verpackung Wien,Production,anna.gruber@donaumarkt.example,6838.27,Open
+PO-2026-0028,IT Service Huber,Office,sarah.wolf@donaumarkt.example,4685.59,Open
+PO-2026-0029,Holz & Co GmbH,Office,sarah.wolf@donaumarkt.example,7014.09,Open
+PO-2026-0030,Holz & Co GmbH,Office,sarah.wolf@donaumarkt.example,7758.29,Open
+PO-2026-0031,Holz & Co GmbH,Logistics,david.moser@donaumarkt.example,8520.33,Open
+PO-2026-0032,IT Service Huber,IT,lukas.huber@donaumarkt.example,3165.55,Open
+PO-2026-0033,Büro Direkt,Office,sarah.wolf@donaumarkt.example,8275.07,Open
+PO-2026-0034,IT Service Huber,Office,sarah.wolf@donaumarkt.example,8329.15,Open
+PO-2026-0035,Büro Direkt,Production,anna.gruber@donaumarkt.example,2915.19,Open
+PO-2026-0036,Holz & Co GmbH,Office,sarah.wolf@donaumarkt.example,1720.68,Open
+PO-2026-0037,Büro Direkt,IT,lukas.huber@donaumarkt.example,6532.05,Open
+PO-2026-0038,Holz & Co GmbH,Logistics,david.moser@donaumarkt.example,1579.54,Open
+PO-2026-0039,IT Service Huber,Production,anna.gruber@donaumarkt.example,8882.29,Open
+PO-2026-0040,Reinigung Plus,Logistics,david.moser@donaumarkt.example,431.66,Open
+PO-2026-0041,Verpackung Wien,Office,sarah.wolf@donaumarkt.example,7462.72,Open
+PO-2026-0042,Reinigung Plus,Logistics,david.moser@donaumarkt.example,1438.82,Open
+PO-2026-0043,Büro Direkt,Production,anna.gruber@donaumarkt.example,7244.73,Open
+PO-2026-0044,Reinigung Plus,IT,lukas.huber@donaumarkt.example,1305.56,Open
+PO-2026-0045,Verpackung Wien,IT,lukas.huber@donaumarkt.example,5729.03,Open
+PO-2026-0046,Büro Direkt,Production,anna.gruber@donaumarkt.example,1644.06,Open
+PO-2026-0047,Verpackung Wien,IT,lukas.huber@donaumarkt.example,670.12,Open
+PO-2026-0048,IT Service Huber,Office,sarah.wolf@donaumarkt.example,1399.64,Open
+PO-2026-0049,Verpackung Wien,IT,lukas.huber@donaumarkt.example,8787.67,Open
+PO-2026-0050,Büro Direkt,Logistics,david.moser@donaumarkt.example,6246.23,Open
+PO-2026-0051,Verpackung Wien,Logistics,david.moser@donaumarkt.example,2575.21,Open
+PO-2026-0052,Holz & Co GmbH,Logistics,david.moser@donaumarkt.example,8131.47,Open
+PO-2026-0053,IT Service Huber,Logistics,david.moser@donaumarkt.example,7425.19,Open
+PO-2026-0054,Verpackung Wien,IT,lukas.huber@donaumarkt.example,5698.64,Open
+PO-2026-0055,Verpackung Wien,Office,sarah.wolf@donaumarkt.example,1744.06,Open
+PO-2026-0056,IT Service Huber,Office,sarah.wolf@donaumarkt.example,4709.33,Open
+PO-2026-0057,Büro Direkt,Office,sarah.wolf@donaumarkt.example,708.51,Open
+PO-2026-0058,Büro Direkt,Production,anna.gruber@donaumarkt.example,6872.8,Open
+PO-2026-0059,Büro Direkt,Office,sarah.wolf@donaumarkt.example,7541.81,Open
+PO-2026-0060,Büro Direkt,Office,sarah.wolf@donaumarkt.example,8618.44,Open
