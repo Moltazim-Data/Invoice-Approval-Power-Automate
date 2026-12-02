@@ -1,0 +1,12 @@
+# Flow 2 – Daily reminder and escalation (scheduled cloud flow)
+trigger: {action: Recurrence, interval: 1 day, at: "07:30", time_zone: W. Europe Standard Time, weekdays_only: true}
+steps:
+  - SharePoint – Get items (Invoices):
+      filter_query: "Status eq 'Waiting for approval' or Status eq 'Clarify with supplier' or Status eq 'Clarify with purchasing'"
+  - Apply to each invoice:
+      - Compose DaysWaiting: "@div(sub(ticks(utcNow()), ticks(items('Apply_to_each')?['Created'])), 864000000000)"
+      - Compose DaysToDiscount: "@div(sub(ticks(items('Apply_to_each')?['DiscountDeadline']), ticks(utcNow())), 864000000000)"
+      - Condition – discount at risk (DaysToDiscount <= 3):
+          yes: Teams – Post adaptive card to the CFO ("Skonto expires in N days – approve or delegate")
+      - Condition – waiting >= 2 working days:
+          yes: Teams – Post message to the approver (reminder with link to the approval)

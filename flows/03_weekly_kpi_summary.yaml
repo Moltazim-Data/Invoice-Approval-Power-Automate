@@ -1,0 +1,8 @@
+# Flow 3 – Weekly KPI summary to the finance channel (scheduled cloud flow)
+trigger: {action: Recurrence, interval: 1 week, on: Monday, at: "08:00"}
+steps:
+  - SharePoint – Get items (Invoices): {filter_query: "Created ge '@{addDays(utcNow(), -7, 'yyyy-MM-dd')}'"}
+  - Filter array x4: Auto-approved, Approved, Clarify*, Waiting for approval
+  - Compose touchless rate: "@div(mul(length(body('Filter_auto')), 100), max(length(body('Get_items')?['value']), 1))"
+  - Teams – Post adaptive card in channel Finance:
+      facts: [invoices received, touchless %, waiting for approval, discount deadlines this week, failed runs]

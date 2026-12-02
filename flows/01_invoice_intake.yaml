@@ -1,0 +1,61 @@
+# Flow 1 – Invoice intake, matching and approval (automated cloud flow)
+# Spec of the flow as built in Power Automate; action names = the actions in the designer.
+trigger:
+  action: Office 365 Outlook – When a new email arrives in a shared mailbox (V2)
+  settings: {mailbox: rechnungen@donaumarkt.example, only_with_attachments: true, include_attachments: true}
+variables:
+  - Initialize variable: varMatch = ''   (string)
+  - Initialize variable: varTolerancePct = 0.02
+  - Initialize variable: varToleranceEur = 50
+  - Initialize variable: varAutoApproveLimit = 5000
+steps:
+  - Apply to each: triggerOutputs()?['body/attachments']          # one run handles several PDFs
+    condition: "@equals(toLower(last(split(items('Apply_to_each')?['name'], '.'))), 'pdf')"
+    actions:
+      - Scope Try:
+          - SharePoint – Create file:
+              site: Finance
+              folder: "/Invoices/@{formatDateTime(utcNow(), 'yyyy-MM')}"
+              name: "@{items('Apply_to_each')?['name']}"
+              content: "@base64ToBinary(items('Apply_to_each')?['contentBytes'])"
+          - AI Builder – Extract information from invoices:       # prebuilt invoice model
+              document: "@base64ToBinary(items('Apply_to_each')?['contentBytes'])"
+          - Compose AmountNet: "float(<dynamic content: Subtotal (value) from the AI Builder step>)"
+          - Compose PONumber: "trim(<dynamic content: Purchase order from the AI Builder step>)"
+          - Compose InvoiceDate: "<dynamic content: Invoice date (value)>"
+          - Condition – confidence check: if the AI Builder confidence of Subtotal < 0.8 -> Status "Check extraction", notify AP
+          - SharePoint – Get items (PurchaseOrders):
+              filter_query: "Title eq '@{outputs('Compose_PONumber')}'"
+              top_count: 1
+          - Compose Difference: "@sub(outputs('Compose_AmountNet'), float(coalesce(first(body('Get_items')?['value'])?['AmountNet'], outputs('Compose_AmountNet'))))"   # no PO -> 0, handled by varMatch
+          - Set variable varMatch:                                 # same rules as simulator/rules.py
+              value: >-
+                @if(empty(body('Get_items')?['value']), 'No PO',
+                  if(equals(outputs('Compose_Difference'), 0), 'Match',
+                    if(and(lessOrEquals(abs(outputs('Compose_Difference')), variables('varToleranceEur')),
+                           lessOrEquals(div(abs(outputs('Compose_Difference')), float(first(body('Get_items')?['value'])?['AmountNet'])), variables('varTolerancePct'))),
+                       'Within tolerance', 'Price difference')))
+          - SharePoint – Create item (Invoices):
+              Title: InvoiceNumber from AI Builder
+              DiscountDeadline: "@addDays(outputs('Compose_InvoiceDate'), 14, 'yyyy-MM-dd')"
+              PDF: link to the created file
+              FlowRunId: "@{workflow()?['run']?['name']}"
+          - Condition Auto-approve:                               # match/tolerance AND amount <= limit
+              expression: "@and(not(equals(variables('varMatch'), 'Price difference')), not(equals(variables('varMatch'), 'No PO')), lessOrEquals(outputs('Compose_AmountNet'), variables('varAutoApproveLimit')))"
+              yes:
+                - SharePoint – Update item: {Status: Auto-approved}
+              no:
+                - Condition – price difference > 10 %: yes -> Status "Clarify with supplier", e-mail to purchasing with both amounts; stop
+                - Approvals – Start and wait for an approval:
+                    type: Approve/Reject – First to respond
+                    assigned_to: Approver of the PO (No PO -> purchasing team)
+                    details: "Supplier, amount, PO amount, difference, discount deadline, link to PDF"
+                - SharePoint – Update item: {Status: Approved / Rejected, ApprovedOn: "@utcNow()", Approver: responder}
+      - Scope Catch:                                              # Configure run after: has failed, has timed out
+          - Microsoft Teams – Post message in a chat or channel:
+              channel: Finance / Invoice automation
+              message: "Invoice @{items('Apply_to_each')?['name']} failed – run @{workflow()?['run']?['name']}. Please process manually."
+          - Office 365 Outlook – Move email: {folder: Manual check}
+settings:
+  concurrency: Apply to each = 1 (keeps the log in order)
+  retry_policy: default (4 retries, exponential) on SharePoint actions
