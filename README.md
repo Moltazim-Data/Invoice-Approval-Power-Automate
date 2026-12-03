@@ -1,5 +1,7 @@
 # Invoice Approval Automation – Power Automate + AI Builder
 
+[![tests](https://github.com/Moltazim-Data/invoice-approval-power-automate/actions/workflows/tests.yml/badge.svg)](https://github.com/Moltazim-Data/invoice-approval-power-automate/actions/workflows/tests.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+
 > Practice project: automating supplier invoices for an SME in Vienna with **Microsoft Power Automate**. Invoices arrive in a shared mailbox → **AI Builder** reads them → they are matched against the purchase order in **SharePoint** → small, matching invoices are approved automatically, everything else goes to the right approver in **Teams/Outlook** → reminders protect the **Skonto** (cash discount).
 
 **Why this process?** My [process mining case study](https://github.com/Moltazim-Data/process-mining-purchase-to-pay) showed that 24 % of invoices get blocked and about €30,000 of cash discount is lost on blocked invoices. This automation is the fix it recommended: a tolerance rule plus a fast approval and escalation path.
@@ -41,6 +43,8 @@ flowchart TD
 
 The touchless rate depends mainly on the €5,000 auto-approval limit. In the sample data many invoices are above it, so raising the limit is a business decision for Finance.
 
+![Rule outcomes on 50 sample invoices](docs/rule_outcomes.png)
+
 ## Build status
 ✅ process design, rules, flow specifications, test cases, rule engine with tests
 ⏳ flows built in a Microsoft 365 developer environment – screenshots and the exported solution will be added in `screenshots/` and `solution/`
@@ -53,6 +57,9 @@ pytest -q
 ```
 
 **Tech:** Power Automate (cloud flows, Approvals, expressions) · AI Builder (invoice processing) · SharePoint · Teams adaptive cards · Outlook · Python (rule simulator) · pytest
+
+## License
+MIT – see [LICENSE](LICENSE). Sample data only.
 
 ---
 
