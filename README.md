@@ -4,7 +4,7 @@
 
 > Practice project: automating supplier invoices for an SME in Vienna with **Microsoft Power Automate**. Invoices arrive in a shared mailbox → **AI Builder** reads them → they are matched against the purchase order in **SharePoint** → small, matching invoices are approved automatically, everything else goes to the right approver in **Teams/Outlook** → reminders protect the **Skonto** (cash discount).
 
-**Why this process?** My [process mining case study](https://github.com/Moltazim-Data/process-mining-purchase-to-pay) showed that 24 % of invoices get blocked and about €30,000 of cash discount is lost on blocked invoices. This automation is the fix it recommended: a tolerance rule plus a fast approval and escalation path.
+**Why this process?** My [process mining case study](https://github.com/Moltazim-Data/Process-Mining-Purchase-to-Pay) showed that 24 % of invoices get blocked and about €30,000 of cash discount is lost on blocked invoices. This automation is the fix it recommended: a tolerance rule plus a fast approval and escalation path.
 
 ## Flow overview
 ```mermaid
