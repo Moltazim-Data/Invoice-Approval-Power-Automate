@@ -1,6 +1,6 @@
 # Invoice Approval Automation – Power Automate + AI Builder
 
-[![tests](https://github.com/Moltazim-Data/invoice-approval-power-automate/actions/workflows/tests.yml/badge.svg)](https://github.com/Moltazim-Data/invoice-approval-power-automate/actions/workflows/tests.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+[![tests](https://github.com/Moltazim-Data/Invoice-Approval-Power-Automate/actions/workflows/tests.yml/badge.svg)](https://github.com/Moltazim-Data/Invoice-Approval-Power-Automate/actions/workflows/tests.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 > Practice project: automating supplier invoices for an SME in Vienna with **Microsoft Power Automate**. Invoices arrive in a shared mailbox → **AI Builder** reads them → they are matched against the purchase order in **SharePoint** → small, matching invoices are approved automatically, everything else goes to the right approver in **Teams/Outlook** → reminders protect the **Skonto** (cash discount).
 
